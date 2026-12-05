@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 240" role="img" aria-labelledby="title desc">
+  <title id="title">MySR Python symbolic regression</title>
+  <desc id="desc">MySR wordmark with data rows flowing into an inspectable equation curve.</desc>
+  <g transform="translate(20 20) scale(.83)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="32" y="40" width="102" height="112" rx="22" fill="#EAF2FF" stroke="#1769E0" stroke-width="7"/>
+      <path d="M54 74h53M54 101h66M54 128h39" stroke="#F4A340" stroke-width="10"/>
+      <path d="M94 176C117 176 126 147 145 147C163 147 166 166 181 148C192 135 199 110 209 75" stroke="#1769E0" stroke-width="10"/>
+    </g>
+    <circle cx="95" cy="176" r="9" fill="#F4A340"/>
+    <circle cx="145" cy="147" r="8" fill="#142033"/>
+    <circle cx="209" cy="75" r="9" fill="#F4A340"/>
+  </g>
+  <text x="235" y="123" fill="#142033" font-family="Avenir Next, Inter, Helvetica, Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="1">MySR</text>
+  <text x="241" y="165" fill="#607089" font-family="Avenir Next, Inter, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="5">PYTHON FRONTEND</text>
+</svg>

@@ -1,0 +1,99 @@
+MySR
+Copyright 2026 Mingyu Tao
+
+This product includes software derived from PySR:
+https://github.com/MilesCranmer/PySR
+Copyright Miles Cranmer and the PySR contributors.
+
+MySR also uses the independently published MySRCore backend, which is derived
+from SymbolicRegression.jl:
+https://github.com/astroautomata/SymbolicRegression.jl
+
+The retained Python baseline is PySR 2.0.0-beta.3 at commit
+85c2cc657d01362aaef667def6d590fae797da67.
+
+MySR is an independent modified work and is not an official PySR release. It is
+distributed under Apache License 2.0.
+
+The following contributor credits are retained from the PySR baseline:
+https://github.com/astroautomata/PySR/blob/85c2cc657d01362aaef667def6d590fae797da67/CONTRIBUTORS.md#contributors
+
+Adil <https://github.com/adil-soubki>
+Christopher Rowley <https://cjdoris.github.io/>
+Mark Kittisopikul <https://www.linkedin.com/in/markkittisopikul/>
+T Coxon <https://github.com/tttc3>
+Dhananjay Ashok <https://github.com/DhananjayAshok>
+Johan Blåbäck <https://gitlab.com/johanbluecreek>
+JuliusMartensen <https://mathopt.de/people/martensen/index.php>
+ngam <https://github.com/ngam>
+Kaze Wong <https://github.com/kazewong>
+Christopher Rackauckas <https://github.com/ChrisRackauckas>
+Patrick Kidger <https://kidger.site/>
+Okon Samuel <https://github.com/OkonSamuel>
+William Booth-Clibborn <https://github.com/w2ll2am>
+Aya Ghaleb <https://github.com/ayagh19>
+gca30 <https://github.com/gca30>
+Niklas Heim <https://github.com/nmheim>
+Atharva Sehgal <https://github.com/atharvas>
+wkharold <https://github.com/wkharold>
+William Moses <https://wsmoses.com>
+Ardeleanu Cristian <https://grezde.github.io>
+gm89uk <https://github.com/gm89uk>
+Pablo Lemos <https://pablo-lemos.github.io/>
+Jerry Ling <https://github.com/Moelf>
+Charles Fox <https://github.com/CharFox1>
+Johann Brehmer <https://github.com/johannbrehmer>
+Marius Millea <http://www.cosmicmar.com/>
+Coba <https://gitlab.com/cobac>
+foxtran <https://github.com/foxtran>
+Shah Mahdi Hasan  <https://smhasan.com/>
+Dilum Aluthge <https://aluthge.com>
+Sebastian Micluța-Câmpeanu <https://github.com/SebastianM-C>
+Tim Holy <https://neuroscience.wustl.edu/people/timothy-holy-phd/>
+BrotherHa <https://github.com/BrotherHa>
+William Thompson <https://wthompson.space>
+Tom Jelen <https://abzu.ai>
+Miguel Crispim Romao <https://www.miguelromao.me/>
+Andy Dienes <https://github.com/adienes>
+Harsh Singh  <https://singhharsh.in>
+Pietro Monticone <https://github.com/pitmonticone>
+Mateusz Kubica <https://github.com/sheevy>
+William Booth-Clibborn <https://github.com/WilliamBC-SL>
+Raúl Peralta Lozada <https://raulpl.github.io/about>
+Roy Hvaara <https://www.linkedin.com/in/hvaara/>
+Vishal Jain <https://github.com/VishalJ99>
+spaette <https://github.com/spaette>
+Yi-Xin Liu <http://www.yxliu.group>
+spinnau <https://github.com/spinnau>
+Xianda Sun <https://github.com/sunxd3>
+Jay Wadekar <https://jaywadekar.github.io/>
+Anthony Blaom, PhD <https://github.com/ablaom>
+Jgmedina95 <https://github.com/Jgmedina95>
+Michael Abbott <https://github.com/mcabbott>
+Oscar Smith <https://github.com/oscardssmith>
+Eric Hanson <https://ericphanson.com/>
+Henrique Becker <https://github.com/henriquebecker91>
+qwertyjl <https://github.com/qwertyjl>
+Rik Huijzer <https://huijzer.xyz/>
+Hongyu Wang <https://github.com/GCaptainNemo>
+Zehao Jin <https://github.com/ZehaoJin>
+Tanner Mengel <https://github.com/tmengel>
+Arthur Grundner <https://github.com/agrundner24>
+sjwetzel <https://github.com/sjwetzel>
+Saurav Maheshkar <https://sauravmaheshkar.github.io/>
+chris-soelistyo <https://github.com/chris-soelistyo>
+Ilya Orson  <https://ilyaorson.gitlab.io>
+Ho Fung Tsoi <https://hftsoi.github.io>
+LionessOfCintra <https://github.com/LionessOfCintra>
+Manuel Morales  <https://github.com/manuel-morales-a>
+Paulo Montero Camacho <https://paulomontero.github.io>
+Writu Dasgupta <https://github.com/luna026>
+Anubhav Kamal <https://github.com/anubhavkamal>
+anthony-sun <https://github.com/anthony-sun>
+Hao Guo <https://nithouson.github.io>
+Trailblazer <https://github.com/TrailblazerH>
+Christos Pliakos <https://github.com/christospliakos>
+Sousa Neto <https://github.com/zouzaxd>
+Leonardo Voltolini <https://github.com/LeoVoltolini>
+Daniel Eduardo Conde Villatoro <https://github.com/con13375>
+Sam Beckers <https://github.com/sambeckers>

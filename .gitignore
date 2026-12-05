@@ -1,0 +1,24 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# julia
+*.cov
+coverage/
+
+# os
+.DS_Store
+Thumbs.db
+
+# Development-wide collaboration records live in the parent MySR_Dev workspace.
+# These legacy patterns remain harmless for independently copied old checkouts.
+/AGENTS.md
+/MYSR_DESIGN.md
+/memory/
