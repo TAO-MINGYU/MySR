@@ -5,7 +5,7 @@
         "MySRCore": {
             "uuid": "65629769-74ff-4293-a07c-ae7483a03f6e",
             "url": "https://github.com/TAO-MINGYU/MySRCore.jl",
-            "rev": "97a03153a061fc885fd0c5a7dc880127509797d5",
+            "rev": "0ba2a419e41fe07cb8640870b89a238a37885de0",
             "preferences": {
                 "precompile_float64": false
             }

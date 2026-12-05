@@ -73,7 +73,7 @@ __upstream_package__ = "PySR"
 
 # Identify this source checkout even when another editable distribution's
 # metadata is visible. Keep synchronized with pyproject.toml and wheel metadata.
-__version__ = "0.3.1"
+__version__ = "0.3.2"
 
 __all__ = [
     "AbstractExpressionSpec",

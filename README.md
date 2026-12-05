@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.1/assets/mysr-lockup.svg" alt="MySR" width="560">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.2/assets/mysr-lockup.svg" alt="MySR" width="560">
   <p><strong>A Python interface for interpretable symbolic regression.</strong><br>
   Powered by a dedicated search core for discovering compact, inspectable equations.</p>
   <p>
@@ -31,8 +31,8 @@ predictions = model.predict(X)
 
 The Python frontend is backed by [MySRCore](https://github.com/TAO-MINGYU/MySRCore.jl), a search core responsible for expression evolution, evaluation, constraints, constant optimization, and the Hall of Fame (HOF) / Pareto frontier.
 
-> [MySR 0.3.1](https://github.com/TAO-MINGYU/MySR/releases/tag/0.3.1)
-> pins the exact commit of [MySRCore 0.3.1](https://github.com/TAO-MINGYU/MySRCore.jl/releases/tag/v0.3.1)
+> [MySR 0.3.2](https://github.com/TAO-MINGYU/MySR/releases/tag/0.3.2)
+> pins the exact commit of [MySRCore 0.3.2](https://github.com/TAO-MINGYU/MySRCore.jl/releases/tag/v0.3.2)
 > through JuliaPkg. This release expands GPSR initialization for nested,
 > rational, and compositional expressions.
 > Use [MySRCore](https://github.com/TAO-MINGYU/MySRCore.jl) directly when you need
@@ -55,13 +55,13 @@ The Python frontend is backed by [MySRCore](https://github.com/TAO-MINGYU/MySRCo
 MySR requires Python 3.10 or later. Install the published release from PyPI:
 
 ```bash
-python -m pip install "mysr==0.3.1"
+python -m pip install "mysr==0.3.2"
 ```
 
 To install the tagged source directly from GitHub:
 
 ```bash
-python -m pip install "git+https://github.com/TAO-MINGYU/MySR.git@0.3.1"
+python -m pip install "git+https://github.com/TAO-MINGYU/MySR.git@0.3.2"
 ```
 
 Backend dependencies are resolved automatically through JuliaPkg on first import. The released configuration pins the compatible `MySRCore` version, so users do not need to check out the backend repository separately.
@@ -102,7 +102,7 @@ After fitting, `model.equations_` exposes the discovered equation frontier, whil
 ## Result preview
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.1/assets/result-preview.svg" alt="Illustrative MySR equation frontier with complexity, loss, equations, and a Pareto view" width="960">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.2/assets/result-preview.svg" alt="Illustrative MySR equation frontier with complexity, loss, equations, and a Pareto view" width="960">
 </div>
 
 The figure shows the shape of an inspectable result: equations remain visible
@@ -110,9 +110,9 @@ alongside loss and complexity so a user can choose a point on the frontier.
 The values are synthetic and are not benchmark evidence.
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.1/assets/mysr-icon-data.svg" alt="MySR data intake" width="108">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.1/assets/mysr-icon-equation.svg" alt="MySR equation inspection" width="108">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.1/assets/mysr-icon-pipeline.svg" alt="MySR reproducible pipeline" width="108">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.2/assets/mysr-icon-data.svg" alt="MySR data intake" width="108">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.2/assets/mysr-icon-equation.svg" alt="MySR equation inspection" width="108">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.2/assets/mysr-icon-pipeline.svg" alt="MySR reproducible pipeline" width="108">
 </div>
 
 <p align="center"><sub>Data intake&nbsp;&nbsp;·&nbsp;&nbsp;Equation inspection&nbsp;&nbsp;·&nbsp;&nbsp;Reproducible workflow</sub></p>
@@ -152,7 +152,7 @@ For `semi_theoretical` and `theoretical` modes, MySRCore performs the authoritat
 Both constrained modes require `X_dimensions` and `y_dimensions` at fit time.
 The metadata describes dimensions, accepts exponent vectors or mappings, and
 does not perform unit conversion. The old unit-string and soft-penalty options
-are removed; see [dimension formats and checkpoint behavior](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/dimensions.md).
+are removed; see [dimension formats and checkpoint behavior](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/dimensions.md).
 
 ### Automated feature engineering
 
@@ -203,18 +203,18 @@ populations; mark its dedicated generated-feature receiver with `afe=True`.
 The Python frontend searches numeric values. Custom value types remain a Julia
 backend capability.
 
-See the [frontend migration guide](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/frontend_api_migration.md),
-[loss functions](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/loss_functions.md), [population profiles](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/population_profiles.md),
-[automatic feature engineering](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/automatic_feature_engineering.md), [AFE receiving profiles](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/afe_profiles.md),
-[feature budgets](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/feature_selection.md),
-[training variable sampling](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/feature_sampling.md),
-[constant exponent domains](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/exponent_policy.md), [lexicase selection](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/lexicase.md)
-and [search-surrogate evaluation](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/search_surrogate.md) for their contracts.
-Optional [search statistics](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/search_statistics.md) report phase times,
+See the [frontend migration guide](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/frontend_api_migration.md),
+[loss functions](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/loss_functions.md), [population profiles](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/population_profiles.md),
+[automatic feature engineering](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/automatic_feature_engineering.md), [AFE receiving profiles](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/afe_profiles.md),
+[feature budgets](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/feature_selection.md),
+[training variable sampling](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/feature_sampling.md),
+[constant exponent domains](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/exponent_policy.md), [lexicase selection](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/lexicase.md)
+and [search-surrogate evaluation](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/search_surrogate.md) for their contracts.
+Optional [search statistics](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/search_statistics.md) report phase times,
 stopping information and received evaluation bookkeeping.
 The frontend source pins its matching MySRCore commit in `mysr/juliapkg.json`.
 
-See the [formula recovery workflow](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/population_profiles.md#optional-formula-proposals-and-precision-selection)
+See the [formula recovery workflow](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/population_profiles.md#optional-formula-proposals-and-precision-selection)
 for using formula proposals and precision selection with global or per-population priors.
 
 ### Optional RNN-GPSR seeding
@@ -222,7 +222,7 @@ for using formula proposals and precision selection with global or per-populatio
 RNN-GPSR is an optional initial-population proposal mechanism. It does not replace the formal MySRCore search, and every sampled expression is checked again by MySRCore before it can enter the search:
 
 ```bash
-python -m pip install "mysr[rnn]==0.3.1"
+python -m pip install "mysr[rnn]==0.3.2"
 ```
 
 The experimental, opt-in `profile_diverse` seed strategy divides the total budget among active
@@ -230,7 +230,7 @@ Profiles, retains evaluated expressions with their constants, and balances seed
 quality with structural variety. Profile overrides can disable seeding or change
 the seed/diversity fractions. The default `legacy` strategy preserves the former shared
 pool and rotating-copy behavior. The experimental strategy did not pass the
-registered quality, cost and strict-reproducibility acceptance gates. See [RNN-GPSR initialization](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/docs/rnn_gpsr.md)
+registered quality, cost and strict-reproducibility acceptance gates. See [RNN-GPSR initialization](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/docs/rnn_gpsr.md)
 for reception rules, budget accounting, diagnostics and checkpoint compatibility.
 
 The lightweight GPSR stage has its own bounded budget. When RNN-GPSR is enabled
@@ -255,7 +255,7 @@ model = MySRRegressor(
 ## Architecture
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.1/diagrams/mysr-stack.svg" alt="MySR architecture: Python frontend, search core, and equation results" width="900">
+  <img src="https://raw.githubusercontent.com/TAO-MINGYU/MySR/0.3.2/diagrams/mysr-stack.svg" alt="MySR architecture: Python frontend, search core, and equation results" width="900">
 </div>
 
 MySR keeps the user-facing orchestration in Python and the search authority in MySRCore:
@@ -299,9 +299,9 @@ MySR is research software under active development. Evaluate optional workflows 
 
 ## Citation
 
-For software citations, use the metadata in [CITATION.cff](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/CITATION.cff).
+For software citations, use the metadata in [CITATION.cff](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/CITATION.cff).
 MySR preserves upstream attribution and explains the relationship to PySR in
-[NOTICE](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/NOTICE), [VENDORING.md](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/VENDORING.md), and [FORK_CHANGES.md](https://github.com/TAO-MINGYU/MySR/blob/0.3.1/FORK_CHANGES.md).
+[NOTICE](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/NOTICE), [VENDORING.md](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/VENDORING.md), and [FORK_CHANGES.md](https://github.com/TAO-MINGYU/MySR/blob/0.3.2/FORK_CHANGES.md).
 
 ## License
 

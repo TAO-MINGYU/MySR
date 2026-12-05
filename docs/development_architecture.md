@@ -1,45 +1,65 @@
-# 开发结构与扩展边界
+# Development architecture and extension boundaries
 
-本文描述当前未发布候选源码。Python 前端和 Julia Core 是两个独立包；公共
-`MySRRegressor` 路径、checkpoint schema3 和搜索统计 schema1 保持不变。
+This document describes the release candidate's source at the time of writing.
+The Python frontend and Julia Core are separate packages. The public
+`MySRRegressor` path, checkpoint schema 3, and search statistics schema 1 remain
+unchanged.
 
-| 位置 | 职责与边界 |
+| Location | Responsibilities and boundaries |
 | --- | --- |
-| `mysr/sr.py` | estimator 参数、fit/predict 编排、Julia 调用及结果呈现。 |
-| `mysr/_checkpoint.py` | 状态编码与旧字段迁移；成功解码后才更新 estimator。表达式 reducer 仍在 `_sympy_pickle.py`。 |
-| `mysr/afe_profile.py`、`_profile_options.py` | 前者校验/规范化 profiles，后者编译 Julia groups 和本地搜索控制。规范化结果只在本次 `_run` 内共享。 |
-| `MySRCore.jl/src/OptionsStruct.jl` 及各 options view | 基础配置、局部覆盖与 warm-start 合同。特定 view 保留自己的兼容性检查。 |
-| `MySRCore.jl/src/SymbolicRegression.jl` | 搜索阶段编排、worker 状态、结果接收和生命周期。`SearchStatistics.jl` 在同一模块内定义 observer。 |
+| `mysr/sr.py` | Estimator parameters, fit and predict orchestration, Julia calls, and result presentation. |
+| `mysr/_checkpoint.py` | State encoding and migration of legacy fields. The estimator updates only after successful decoding. The expression reducer remains in `_sympy_pickle.py`. |
+| `mysr/afe_profile.py`, `_profile_options.py` | The first validates and normalizes profiles. The second compiles Julia groups and local search controls. Normalized results are shared only within the current `_run`. |
+| `MySRCore.jl/src/OptionsStruct.jl` and the options views | Base configuration, local overrides, and the warm-start contract. Specific views retain their own compatibility checks. |
+| `MySRCore.jl/src/SymbolicRegression.jl` | Search-stage orchestration, worker state, result collection, and the search lifecycle. `SearchStatistics.jl` defines the observer within the same module. |
 
-## 数据与生命周期
+## Data flow and lifecycle
 
-前端先验证和变换训练数据，再构造 native options、序列化状态并调用 Core。
-profile 装配顺序是 scope → semantic → search controls → migration → operator
-generation → feature sampling。新一轮 fit 重新读取当前参数，不复用上轮的编译列表。
-后端可省略等于全局值的局部覆盖，因此传入配置与有效覆盖集应分别检查。
+The frontend validates and transforms training data, constructs native options,
+serializes state, and calls Core. It assembles profiles in this order: scope,
+semantic settings, search controls, migration, operator generation, and feature
+sampling. Each fit reads the current parameters and compiles its own list. The
+backend may omit local overrides that equal global values, so inspect the
+configuration passed in and the effective set of overrides separately.
 
-资源分三个移交点管理：
+Resources change hands at three points.
 
-- `configure_workers`：从 `addprocs` 成功返回 IDs 到 import/setup 成功期间，负责
-  自建进程；调用者传入的进程仍归调用者所有。
-- `_create_workers`：负责输入 reader 和已配置的自建进程，直到 `SearchState`
-  构造成功。该函数保留在主入口文件，维持远端本地加载的 `file=@__FILE__` 语义。
-- `_equation_search`：接管 state；正常结束执行等待和 `on_search_end!`，异常路径
-  只清理资源。已有原始错误时，清理失败作为次要诊断，不覆盖原始错误。
+- `configure_workers` owns the processes it creates from the time `addprocs`
+  returns their IDs until import and setup succeed. The caller retains ownership
+  of any processes it supplies.
+- `_create_workers` owns the input reader and the configured processes it
+  creates until `SearchState` is constructed successfully. It stays in the main
+  entry file to preserve the semantics of `file=@__FILE__` when loading local
+  source on remote workers.
+- `_equation_search` takes ownership of the state. On normal completion, it
+  waits and calls `on_search_end!`. On failure, it only cleans up resources.
+  If an error has already occurred, any cleanup failure is a secondary
+  diagnostic and the original error is preserved.
 
-统计 observer 记录现有提交/接收事件和阶段耗时。资源清理不额外接收结果、更新
-HOF 或增加接收计数。Options、RuntimeOptions 和 SearchState 的类型布局不变。
+The statistics observer records existing job submission and result receipt
+events, along with time spent in each stage. Cleanup neither collects
+additional results nor updates the HOF or result counters. The layouts of
+Options, RuntimeOptions, and SearchState remain unchanged.
 
-## 扩展时修改哪里
+## Where to make extensions
 
-- 新增 profile 字段时，先确定前端规范化、继承规则和 backend 有效值，再接入
-  明确的编译步骤。默认关闭的功能继续省略可选 kwargs，保持旧 backend 路径。
-- 新增 options view 时，检查本地控制与底层配置的兼容性；通过原有 dispatch
-  保留内层策略，不直接剥掉所有 wrapper。添加一个能体现该策略的反例即可。
-- 新增 checkpoint 迁移时，保留输入状态、迁移/拒绝优先级及已有表达式编码路径。
-  改磁盘原子写入或 Julia loss 对齐时，应单独审查各自的实现边界。
-- 新增生命周期回调时，明确它属于正常完成还是异常清理，并明确资源所有者。
-  参考 `test/search_lifecycle.jl` 的实际 owned/external worker 异常路径。
+- Before adding a profile field, define frontend normalization, inheritance,
+  and the effective backend value, then integrate it into a clear compilation
+  step. For features that default to disabled, continue omitting optional
+  kwargs to preserve the legacy backend path.
+- When adding an options view, check that local controls are compatible with
+  the underlying configuration. Use the existing dispatch to preserve the
+  inner policies and retain the wrappers. Add one counterexample that
+  exercises the policy.
+- When adding a checkpoint migration, preserve input state, the order of
+  migration and rejection, and the existing expression encoding path. Review
+  changes to atomic disk writes or Julia loss alignment at their respective
+  implementation boundaries.
+- When adding a lifecycle callback, define whether it belongs to normal
+  completion or failure cleanup, and identify the resource owner. See
+  `test/search_lifecycle.jl` for failure paths with owned and external workers.
 
-验证优先复用 checkpoint、profile bridge、warm-start、统计和并发测试；用最少的
-新契约用例覆盖实际风险。运行路径必须指向同一 session 的前后端源码。
+Favor existing checkpoint, profile bridge, warm-start, statistics, and
+concurrency tests. Add only the contract cases needed for the actual risks.
+When running checks, point to the frontend and backend source for the same
+session.

@@ -8,7 +8,7 @@ from mysr.julia_import import SymbolicRegression as SR
 
 
 def groups():
-    return [{"name": "自定义一", "share": 0.3}, {"name": "anything", "share": 0.7}]
+    return [{"name": "\u81ea\u5b9a\u4e49\u4e00", "share": 0.3}, {"name": "anything", "share": 0.7}]
 
 
 def test_profiles_reach_real_julia_search(tmp_path):
@@ -23,7 +23,7 @@ def test_profiles_reach_real_julia_search(tmp_path):
         tournament_selection_n=2,
         population_profiles=[
             {
-                "name": "自定义一",
+                "name": "\u81ea\u5b9a\u4e49\u4e00",
                 "share": 0.5,
                 "operator_affinity": {1: np.zeros((0, 0)), 2: np.ones((3, 3))},
                 "feature_affinity": [[1, 9], [2, 1]],
